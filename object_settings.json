@@ -1,0 +1,19 @@
+{
+  "model": "nano",
+  "confidence": 0.40,
+  "nms": 0.45,
+  "max_objects": 20,
+  "classes": ["all"],
+  "size": ["all"],
+  "small_threshold": 0.02,
+  "large_threshold": 0.15,
+  "sort": "confidence",
+  "show_boxes": true,
+  "show_labels": true,
+  "show_confidence": true,
+  "show_size": false,
+  "show_counts": true,
+  "show_diagnostics": false,
+  "mirror": false,
+  "roi": null
+}

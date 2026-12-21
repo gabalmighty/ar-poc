@@ -1,0 +1,10 @@
+Run,Source and profile,Lens and height,Display layout,CPU and GPU,Effect,People staged,Test seconds,Decoded FPS,Processed FPS,Skipped,AR p50 ms,AR p95 ms,AR max ms,Ready p95 ms,Stream ms,Glass to glass ms,Correct placement score,Reboot seconds,Notes
+1,Stock 1080p,,,,Summer,1,120,,,,,,,,,,,,
+2,Stock 1080p,,,,Winter,4,120,,,,,,,,,,,,
+3,Stock 1080p,,Portrait,,Winter,4,120,,,,,,,,,,,,
+4,Stock 1080p,,Portrait,,Coat,1,120,,,,,,,,,,,,
+5,Simulated genuine 30 fps motion,,Portrait,,Final 3D,3,120,,,,,,,,,,,,
+6,Simulated genuine 30 fps motion,,Portrait,,Final 3D,4,120,,,,,,,,,,,,
+7,Final camera,,Portrait,,Final 3D,4,120,,,,,,,,,,,,
+8,Final camera,,Portrait,,Height target 1 m,1,120,,,,,,,,,,,,
+9,Final camera,,Portrait,,Power recovery,,,,,,,,,,,,,,

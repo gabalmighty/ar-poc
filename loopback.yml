@@ -1,0 +1,15 @@
+# Test only. MediaMTX v1.22.1. Do not attach a mall feed.
+rtspAddress: 127.0.0.1:8554
+rtspTransports: [tcp]
+rtmp: false
+hls: false
+webrtc: false
+srt: false
+moq: false
+api: false
+metrics: false
+pprof: false
+playback: false
+paths:
+  lab:
+    source: publisher
