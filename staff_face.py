@@ -16,6 +16,8 @@ import object_detection as video  # isort: skip
 import cv2 as cv
 import numpy as np
 
+import usb_camera
+
 from object_engine import Engine
 from object_models import model_bytes
 from staff_display import WIN, Display, Meter
@@ -98,6 +100,7 @@ def options(argv=None):
     p.add_argument("--channel", choices=("101", "102"), default="101")
     p.add_argument("--port", type=int, default=554)
     p.add_argument("--device", type=int, default=0)
+    usb_camera.add_options(p)
     p.add_argument("--benchmark", type=int, metavar="SECONDS")
     p.add_argument("--threads", type=int, default=min(os.cpu_count() or 2, 8))
     p.add_argument(
@@ -485,6 +488,9 @@ def stream(cfg, engine, store, vision, gallery, refs, src):
 
 def main(argv=None):
     a = options(argv)
+    usb_camera.prepare(a)
+    if a.usb_probe:
+        return usb_camera.probe(video.mirror.Capture(video.mirror.source(a)))
     cv.ocl.setUseOpenCL(False)
     cv.setNumThreads(a.threads)
     if any(
