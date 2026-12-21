@@ -6,6 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 COMMON = """
+usb_camera.py USB/requirements.txt USB/Check-Camera.cmd USB/List-Cameras.cmd USB/README.md
 mirror.py effects.py optional_models.py object_engine.py object_detection.py
 object_models.py object_filters.py object_controls.py object_overlay.py
 requirements-object.txt loopback.yml YuNet-LICENSE.txt
@@ -14,10 +15,11 @@ docs/YOLOX-LICENSE.txt
 """
 STAFF = """
 staff_face.py staff_lane.py staff_display.py staff_store.py staff_vision.py
-Start-Face.cmd Start-Face-Webcam.cmd STAFF.md QUALIFICATION.md
+USB/Start-Face.cmd Start-Face.cmd Start-Face-Webcam.cmd STAFF.md QUALIFICATION.md
 test_staff.py docs/SFace-LICENSE.txt
 """
 AR = """
+USB/Start-Mirror.cmd USB/Start-Body.cmd USB/Start-Object.cmd
 Start-Mirror.cmd Start-Body.cmd Start-Object.cmd
 Start-Mirror-Webcam.cmd Start-Body-Webcam.cmd Start-Object-Webcam.cmd
 README.md WEBCAMS.md LAB-RESULTS.md docs/WM-AR-02.md docs/NOTICES.md
@@ -43,5 +45,5 @@ def build(name, files):
 
 
 if __name__ == "__main__":
-    build("WM-HRIS-01-Staff.zip", STAFF)
-    build("WM-AR-02-Webcam.zip", AR)
+    build("WM-USB-Staff.zip", STAFF)
+    build("WM-USB-AR.zip", AR)

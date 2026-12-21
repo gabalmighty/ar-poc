@@ -1,5 +1,7 @@
 # Walter Mart • entrance AR lab
 
+For the Generalplus USB test (1B3F:2002), open [USB/README.md](USB/README.md) and double-click `USB\Check-Camera.cmd`. Use a clean extraction of the new package. Existing Hikvision and numeric webcam commands are unchanged.
+
 Internal feasibility demo | 15 December 2026 | Windows x64 first
 
 ## WM-AR-02 • Live Objects

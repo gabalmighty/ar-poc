@@ -18,6 +18,8 @@ import mirror  # isort: skip
 import cv2 as cv
 import numpy as np
 
+import usb_camera
+
 from object_controls import Controls
 from object_engine import BACKEND, Engine
 from object_filters import COCO, load, select, validate
@@ -73,6 +75,7 @@ def options(argv=None):
     p.add_argument("--port", type=int, default=554)
     p.add_argument("--channel", choices=["101", "102"], default="101")
     p.add_argument("--device", type=int, default=0)
+    usb_camera.add_options(p)
     p.add_argument("--threads", type=int, default=min(12, os.cpu_count() or 2))
     p.add_argument("--portrait", action="store_true")
     p.add_argument("--fullscreen", action="store_true")
@@ -297,6 +300,9 @@ def run(a, settings, engine):
 
 def main():
     a, settings = options()
+    usb_camera.prepare(a)
+    if a.usb_probe:
+        return usb_camera.probe(mirror.Capture(mirror.source(a)))
     if a.list_classes:
         for i, name in enumerate(COCO):
             print(f"{i:2}  {name}")

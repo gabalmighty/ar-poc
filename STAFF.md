@@ -1,5 +1,7 @@
 # WM-HRIS-01 · private staff laboratory / Owner UAT
 
+For the Generalplus USB test (1B3F:2002), open [USB/README.md](USB/README.md) and double-click `USB\Check-Camera.cmd`. Use a clean extraction of the new package. Existing Hikvision and numeric webcam commands are unchanged.
+
 **Internal test only.** Display a notice before the lane: **Staff-only volunteer test · face matching and provisional crossing records · no attendance decisions · ask the operator for the alternative route or deletion.** Keep the monitor private. Use only informed, consenting adults, a dedicated view and an observer able to stop the test. Stop if anyone else could enter the view. Never use a mixed entrance. This package is separate from the public AR purpose and its §3.5 prohibition on a retained facial database. Do not include it in a public build.
 
 ## 1. Setup and offline check
@@ -8,7 +10,7 @@ Use Windows x64, a dedicated standard Windows account, a writable local folder a
 
 ```powershell
 py -3.12 -V
-Expand-Archive .\WM-HRIS-01-Staff.zip -DestinationPath "$env:USERPROFILE\Staff Lab"
+Expand-Archive .\WM-USB-Staff.zip -DestinationPath "$env:USERPROFILE\Staff Lab"
 Set-Location "$env:USERPROFILE\Staff Lab"
 .\Start-Face.cmd --help
 .\Start-Face.cmd --setup
@@ -151,7 +153,7 @@ For immediate **complete** erasure, close staff commands, confirm no other autho
 From the directory containing the ZIPs:
 
 ```powershell
-Expand-Archive .\WM-AR-02-Webcam.zip -DestinationPath "$env:USERPROFILE\AR Lab"
+Expand-Archive .\WM-USB-AR.zip -DestinationPath "$env:USERPROFILE\AR Lab"
 Set-Location "$env:USERPROFILE\AR Lab"
 .\Start-Mirror-Webcam.cmd --device 0
 .\Start-Body-Webcam.cmd --device 1

@@ -1,0 +1,15 @@
+@echo off
+setlocal DisableDelayedExpansion
+pushd "%~dp0.." || exit /b 1
+set "launcher=Start-Face-Webcam.cmd"
+if not exist "%launcher%" (
+  echo Missing %launcher%. Extract the complete folder first.
+  popd
+  pause
+  exit /b 2
+)
+call "%launcher%" --usb-id 1B3F:2002 %*
+set "rc=%errorlevel%"
+popd
+if not "%rc%"=="0" pause
+exit /b %rc%

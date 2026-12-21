@@ -19,6 +19,7 @@ from urllib.parse import quote
 
 import cv2 as cv
 import numpy as np
+import usb_camera
 from effects import coat, face_prop, load_art
 from optional_models import verified
 
@@ -51,7 +52,7 @@ def camera_url(ip, port, channel, user, password):
 
 def source(args):
     if args.source == "webcam":
-        return args.device
+        return getattr(args, "usb_target", args.device)
     if args.source == "simulation":
         return "rtsp://127.0.0.1:8554/lab"
     if not sys.stdin.isatty():
@@ -83,12 +84,17 @@ class Capture(threading.Thread):
 
     def run(self):
         failures = 0
-        webcam = isinstance(self.src, int)
+        usb = isinstance(self.src, usb_camera.Target)
+        webcam = usb or isinstance(self.src, int)
         backends = (cv.CAP_ANY, cv.CAP_DSHOW, cv.CAP_MSMF) if os.name == "nt" else (cv.CAP_ANY,)
         while not self.stop.is_set() and failures < 3:
             cap = None
             try:
-                if webcam:
+                if usb:
+                    cap = self.src.open(failures)
+                    if cap is None:
+                        raise OSError("USB source unavailable")
+                elif webcam:
                     # Retry even when a driver opened but failed on the first read.
                     cap = cv.VideoCapture(self.src, backends[failures % len(backends)])
                 else:
@@ -117,7 +123,7 @@ class Capture(threading.Thread):
                     )
                 while cap.isOpened() and not self.stop.is_set():
                     ok, frame = cap.read()
-                    if not ok:
+                    if not ok or (usb and (frame is None or not frame.size)):
                         break
                     t = clock()
                     failures = 0
@@ -125,6 +131,9 @@ class Capture(threading.Thread):
                         self.n += 1
                         self.item = (self.n, t, frame)
                     del frame
+            except usb_camera.SelectionError as exc:
+                print(exc, flush=True)
+                return
             except (cv.error, OSError, ValueError, OverflowError):
                 print("Video decoder error. Camera details withheld.")
             finally:
@@ -137,7 +146,8 @@ class Capture(threading.Thread):
             failures += 1
             self.lost += 1
             print(
-                "Webcam unavailable. Check --device, close busy apps and allow desktop apps in Windows Camera privacy settings."
+                "USB video unavailable. Close camera apps or try another --usb-backend."
+                if usb else "Webcam unavailable. Check --device, close busy apps and allow desktop apps in Windows Camera privacy settings."
                 if webcam else "Video unavailable. Check address, live view permission, channel and codec.",
                 flush=True,
             )
@@ -309,6 +319,9 @@ def report(rows):
 def main(a):
     cv.setNumThreads(a.threads)
     cv.ocl.setUseOpenCL(False)
+    usb_camera.prepare(a)
+    if a.usb_probe:
+        return usb_camera.probe(Capture(source(a)))
     engine = Engine(a)
     src = source(a)
     cap = Capture(src)
@@ -410,6 +423,7 @@ def options():
     p.add_argument("--port", type=int, default=554)
     p.add_argument("--channel", choices=["101", "102"], default="101")
     p.add_argument("--device", type=int, default=0)
+    usb_camera.add_options(p)
     p.add_argument("--engine", choices=["yunet", "mesh", "crop"], default="yunet")
     p.add_argument("--theme", choices=["winter", "summer", "auto"], default="auto")
     p.add_argument("--cycle", type=int, default=12)
